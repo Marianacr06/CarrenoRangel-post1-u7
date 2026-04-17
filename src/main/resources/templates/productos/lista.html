@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Productos</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f4f8fb;
+            --surface: #ffffff;
+            --ink: #16313f;
+            --muted: #5b6b75;
+            --primary: #065a82;
+            --primary-2: #1c7293;
+            --danger: #c62828;
+            --success: #2e7d32;
+            --border: #d7e1e8;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: var(--ink);
+            background: linear-gradient(180deg, #eef5f8 0%, var(--bg) 100%);
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1rem 3rem;
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            align-items: end;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .hero p {
+            margin: 0.35rem 0 0;
+            color: var(--muted);
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(22, 49, 63, 0.08);
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.7rem 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            border: 0;
+            cursor: pointer;
+            font-weight: 700;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn:hover { transform: translateY(-1px); }
+
+        .btn-new { background: var(--success); color: white; }
+        .btn-edit { background: var(--primary-2); color: white; }
+        .btn-del { background: var(--danger); color: white; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #eaf4f8;
+            color: var(--primary);
+            font-size: 0.92rem;
+            letter-spacing: 0.02em;
+        }
+
+        tr:nth-child(even) td { background: #fbfdfe; }
+
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 2rem 1rem;
+        }
+
+        @media (max-width: 720px) {
+            .hero, .panel-header { align-items: start; flex-direction: column; }
+            table, thead, tbody, th, td, tr { display: block; }
+            thead { display: none; }
+            tr { border-bottom: 1px solid var(--border); }
+            td { border-bottom: 0; padding-top: 0.4rem; padding-bottom: 0.4rem; }
+            td::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 0.8rem;
+                font-weight: 700;
+                color: var(--muted);
+                margin-bottom: 0.2rem;
+            }
+            .actions { padding-top: 0.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <header class="hero">
+            <div>
+                <h1>Gestión de Productos</h1>
+                <p>CRUD en memoria con Spring Boot, MVC y Thymeleaf.</p>
+            </div>
+        </header>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <strong>Catálogo</strong>
+                </div>
+                <a th:href="@{/productos/nuevo}" class="btn btn-new">+ Nuevo Producto</a>
+            </div>
+
+            <div th:if="${#lists.isEmpty(productos)}" class="empty">
+                No hay productos registrados.
+            </div>
+
+            <table th:if="${!#lists.isEmpty(productos)}">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Precio</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${productos}">
+                        <td data-label="ID" th:text="${p.id}"></td>
+                        <td data-label="Nombre" th:text="${p.nombre}"></td>
+                        <td data-label="Descripción" th:text="${p.descripcion}"></td>
+                        <td data-label="Precio" th:text="${'$' + #numbers.formatDecimal(p.precio,1,2)}"></td>
+                        <td data-label="Acciones">
+                            <div class="actions">
+                                <a th:href="@{/productos/editar/{id}(id=${p.id})}" class="btn btn-edit">Editar</a>
+                                <a th:href="@{/productos/eliminar/{id}(id=${p.id})}"
+                                   class="btn btn-del"
+                                   onclick="return confirm('¿Eliminar este producto?')">Eliminar</a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

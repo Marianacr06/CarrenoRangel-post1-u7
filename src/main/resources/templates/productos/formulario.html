@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${accion} + ' Producto'">Producto</title>
+    <style>
+        :root {
+            --bg: #f4f8fb;
+            --surface: #ffffff;
+            --ink: #16313f;
+            --muted: #5b6b75;
+            --primary: #065a82;
+            --secondary: #808080;
+            --border: #d7e1e8;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: var(--ink);
+            background: linear-gradient(180deg, #eef5f8 0%, var(--bg) 100%);
+        }
+
+        .page {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2rem 1rem 3rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(22, 49, 63, 0.08);
+            padding: 1.4rem;
+        }
+
+        h1 {
+            margin: 0 0 1rem;
+            font-size: 1.8rem;
+        }
+
+        label {
+            display: block;
+            margin-top: 1rem;
+            font-weight: 700;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.85rem;
+            margin-top: 0.45rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font: inherit;
+            background: white;
+        }
+
+        input:focus, textarea:focus {
+            outline: 2px solid rgba(6, 90, 130, 0.15);
+            border-color: var(--primary);
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1.2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            border: 0;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .btn-save { background: var(--primary); color: white; }
+        .btn-cancel { background: var(--secondary); color: white; }
+
+        .hint { color: var(--muted); margin: 0 0 1rem; }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="card">
+            <h1 th:text="${accion} + ' Producto'">Producto</h1>
+            <p class="hint">Completa los datos para guardar el producto en memoria.</p>
+
+            <form th:action="@{/productos/guardar}" th:object="${producto}" method="post">
+                <input type="hidden" th:field="*{id}">
+
+                <label for="nombre">Nombre:</label>
+                <input type="text" th:field="*{nombre}" id="nombre" required>
+
+                <label for="descripcion">Descripción:</label>
+                <textarea th:field="*{descripcion}" id="descripcion" rows="4"></textarea>
+
+                <label for="precio">Precio ($):</label>
+                <input type="number" th:field="*{precio}" id="precio" step="0.01" min="0" required>
+
+                <div class="actions">
+                    <button type="submit" class="btn btn-save" th:text="${accion} + ' Producto'">Guardar</button>
+                    <a th:href="@{/productos}" class="btn btn-cancel">Cancelar</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
